@@ -55,35 +55,47 @@ It also adapts to experience level, from early career to senior.
 
 ## Install
 
-Gira follows the open [Agent Skills](https://agentskills.io) standard, so the same `gira/` folder works across many tools.
+Gira follows the open [Agent Skills](https://agentskills.io) standard. The installable folder is [`gira/`](gira/) and contains `SKILL.md`.
 
-### Any supported agent, with the skills CLI
+### Skills CLI
 
 ```bash
-npx skills add <your-github-username>/gira
+npx skills add niteeshy/gira --skill gira
 ```
+
+The [skills CLI](https://github.com/vercel-labs/skills) lets you choose a supported agent. Add `--global` to install for your user account across projects.
 
 ### Claude (web, desktop, mobile)
 
-1. Download this repo and zip the inner `gira/` folder (the one containing `SKILL.md`).
-2. In Claude, go to **Customize > Skills** and upload the zip.
+1. [Download the repository ZIP](https://github.com/niteeshy/gira/archive/refs/heads/main.zip) and extract it.
+2. Zip the inner `gira` folder so the new archive contains `gira/SKILL.md`.
+3. In Claude, go to **Customize > Skills**, click **+**, choose **Create skill**, then select **Upload a skill**. Upload the new ZIP.
 
-On Team and Enterprise plans you can then share it with colleagues or publish it to your organisation's directory.
+[Claude Help Center](https://support.claude.com/en/articles/12512180-use-skills-in-claude)
 
 ### Claude Code
 
 ```bash
-git clone https://github.com/<your-github-username>/gira.git
-cp -r gira/gira ~/.claude/skills/
+git clone https://github.com/niteeshy/gira.git
+mkdir -p ~/.claude/skills
+cp -R gira/gira ~/.claude/skills/
 ```
 
-Or put it in `.claude/skills/` inside a project to share it with everyone on that repo.
+To share Gira with a project team, commit the skill folder at `.claude/skills/gira/` in that project.
+
+[Claude Code docs](https://code.claude.com/docs/en/skills)
 
 ### OpenAI Codex
 
 ```bash
-cp -r gira/gira ~/.codex/skills/
+git clone https://github.com/niteeshy/gira.git
+mkdir -p ~/.agents/skills
+cp -R gira/gira ~/.agents/skills/
 ```
+
+If you already cloned the repository, skip the first line and run the remaining commands from the directory containing the clone. To share Gira with a project team, commit the skill folder at `.agents/skills/gira/` in that project.
+
+[Codex skills docs](https://developers.openai.com/codex/skills)
 
 ### GitHub Copilot
 
@@ -95,7 +107,7 @@ Copy the `gira/` folder into your tool's skills directory. Check your tool's doc
 
 ### ChatGPT, Gemini, Figma AI and other chat tools
 
-These can't install skills yet. Use [PROMPT.md](PROMPT.md): paste it at the start of a chat or into a custom GPT, Gem or project's instructions.
+If your chat tool or workspace does not offer skill installation, paste [PROMPT.md](PROMPT.md) at the start of a chat or into its custom instructions.
 
 ## Using it
 
